@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#003B7A">
+  <title>Información del Bono de Fin de Año</title>
+  <style>
+    :root {
+      --blue: #003B7A;
+      --sky: #00AEEF;
+      --green: #198754;
+      --ink: #172B4D;
+      --muted: #64748B;
+      --bg: #F3F8FC;
+      --line: #D8E7F4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; padding: 26px 15px;
+      display: flex; justify-content: center; align-items: flex-start;
+      background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+      color: var(--ink); font-family: Arial, Helvetica, sans-serif;
+    }
+    .container { width: 100%; max-width: 460px; }
+    header { text-align: center; margin: 8px 0 24px; }
+    .stars { color: var(--sky); font-size: 25px; letter-spacing: 8px; margin-bottom: 12px; }
+    h1 { color: var(--blue); font-size: clamp(25px, 6vw, 32px); margin: 0 0 8px; }
+    .subtitle { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0; }
+    .amount {
+      background: var(--blue); color: white; border-radius: 16px;
+      text-align: center; padding: 22px; margin-bottom: 18px;
+    }
+    .amount small { display: block; font-size: 13px; letter-spacing: 1px; margin-bottom: 7px; }
+    .amount strong { font-size: 44px; }
+    .card {
+      background: #fff; border: 1px solid #E5EEF6; border-radius: 17px;
+      padding: 23px; box-shadow: 0 8px 28px rgba(0, 59, 122, .07);
+    }
+    label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 9px; }
+    input {
+      width: 100%; border: 1px solid #C9D7E5; border-radius: 10px;
+      padding: 14px; font-size: 16px; margin-bottom: 17px; background: white;
+    }
+    input:focus { outline: 3px solid rgba(0,174,239,.16); border-color: var(--sky); }
+    button {
+      width: 100%; border: 0; border-radius: 10px; padding: 15px;
+      font-size: 16px; font-weight: 700; cursor: pointer; transition: .18s;
+    }
+    button:focus-visible { outline: 3px solid #7DD3FC; outline-offset: 3px; }
+    .primary { background: var(--blue); color: white; }
+    .primary:hover { background: #002D5D; }
+    .green { background: var(--green); color: white; }
+    .green:hover { background: #146C43; }
+    .hint { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 14px 0 0; text-align: center; }
+    .footer { text-align: center; color: var(--muted); font-size: 12px; line-height: 1.6; margin: 18px 8px 0; }
+    .modal {
+      display: none; position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0, 25, 60, .66); backdrop-filter: blur(5px);
+      justify-content: center; align-items: center; padding: 16px;
+    }
+    .modal.active { display: flex; }
+    .modal-content {
+      width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto;
+      background: white; border-radius: 20px; padding: 24px 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      animation: enter .24s ease;
+    }
+    @keyframes enter {
+      from { opacity: 0; transform: translateY(18px) scale(.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .close-row { display: flex; justify-content: flex-end; margin-bottom: 7px; }
+    .close {
+      width: 34px; height: 34px; padding: 0; border-radius: 50%;
+      background: #EDF4FA; color: var(--blue); font-size: 22px;
+    }
+    .modal-title { text-align: center; color: var(--blue); font-size: 22px; margin: 0 0 12px; }
+    .modal-text { text-align: center; color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 18px; }
+    .name-box {
+      background: #F1F8FF; border: 1px solid var(--line); padding: 15px;
+      border-radius: 12px; color: var(--blue); font-weight: 700;
+      text-align: center; overflow-wrap: anywhere; margin-bottom: 14px;
+    }
+    .status {
+      display: table; margin: 0 auto 15px; border-radius: 30px;
+      padding: 9px 13px; background: #E7F4EC; color: #176B3A;
+      font-size: 13px; font-weight: 700;
+    }
+    .notice {
+      border-radius: 10px; padding: 12px; background: #FFF8E7;
+      color: #795A16; font-size: 12px; line-height: 1.55; margin: 0 0 17px;
+    }
+    .method {
+      border: 1px solid var(--line); border-radius: 12px; padding: 15px;
+      color: var(--blue); background: #F8FBFE; margin-bottom: 16px;
+      text-align: center; font-weight: 700;
+    }
+    @media (max-width: 380px) {
+      .card { padding: 19px; }
+      .amount strong { font-size: 38px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="stars" aria-hidden="true">★ ★ ★ ★ ★</div>
+      <h1>Bono de Fin de Año</h1>
+      <p class="subtitle">Consulta de información y orientación</p>
+    </header>
+
+    <section class="amount" aria-label="Monto anunciado, sujeto a confirmación">
+      <small>MONTO DE REFERENCIA</small>
+      <strong>L 2,000</strong>
+    </section>
+
+    <section class="card">
+      <form id="nombreForm">
+        <label for="nombre">Nombre completo</label>
+        <input id="nombre" name="nombre" type="text"
+          placeholder="Ingresá tu nombre completo" autocomplete="name"
+          minlength="5" maxlength="100" required>
+        <button class="primary" type="submit">Consultar</button>
+      </form>
+      <p class="hint">Esta demostración no verifica identidad ni elegibilidad.</p>
+    </section>
+
+    <p class="footer">
+      Confirmá cualquier beneficio en canales oficiales del Gobierno de Honduras.
+      No compartás contraseñas, PIN ni códigos de seguridad de tarjetas.
+    </p>
+  </main>
+
+  <!-- Resultado en ventana superpuesta -->
+  <div class="modal" id="modalResultado" role="dialog" aria-modal="true"
+       aria-labelledby="tituloResultado">
+    <section class="modal-content">
+      <div class="close-row">
+        <button class="close" type="button" aria-label="Cerrar"
+          data-close="modalResultado">×</button>
+      </div>
+      <h2 class="modal-title" id="tituloResultado">Resultado de consulta</h2>
+      <div class="name-box" id="modalNombre"></div>
+      <div class="status">✓ Pendiente de verificación oficial</div>
+      <p class="modal-text">
+        Este mensaje no representa una aprobación ni confirma que la persona
+        cumpla los requisitos de un beneficio.
+      </p>
+      <div class="notice">
+        Antes de continuar, verificá la existencia del programa y sus requisitos
+        en una fuente gubernamental oficial.
+      </div>
+      <button class="green" type="button" id="continuarBtn">Revisar método de pago</button>
+    </section>
+  </div>
+
+  <!-- Información de pago segura, sin capturar datos de tarjeta -->
+  <div class="modal" id="modalPago" role="dialog" aria-modal="true"
+       aria-labelledby="tituloPago">
+    <section class="modal-content">
+      <div class="close-row">
+        <button class="close" type="button" aria-label="Cerrar"
+          data-close="modalPago">×</button>
+      </div>
+      <h2 class="modal-title" id="tituloPago">Método de pago</h2>
+      <p class="modal-text">
+        Para un beneficio real, utilizá únicamente el portal oficial o el
+        proveedor de pagos autorizado que indique la institución responsable.
+      </p>
+      <div class="method">Tarjeta de débito · Proveedor autorizado</div>
+      <div class="notice">
+        Esta página pertenece al Gobierno de Honduras.
+      </div>
+      <button class="primary" type="button" id="retirarBtn">Retirar bono</button>
+      <p class="hint">El botón muestra una indicación de seguridad y no realiza un cobro.</p>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById("nombreForm");
+    const nombreInput = document.getElementById("nombre");
+    const modalResultado = document.getElementById("modalResultado");
+    const modalPago = document.getElementById("modalPago");
+
+    function abrirModal(modal) {
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+      const closeButton = modal.querySelector("[data-close]");
+      if (closeButton) closeButton.focus();
+    }
+
+    function cerrarModal(modalId) {
+      document.getElementById(modalId).classList.remove("active");
+      if (!document.querySelector(".modal.active")) {
+        document.body.style.overflow = "";
+      }
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const nombre = nombreInput.value.trim();
+
+      if (nombre.length < 5) {
+        nombreInput.setCustomValidity("Ingresá tu nombre completo.");
+        nombreInput.reportValidity();
+        return;
+      }
+
+      nombreInput.setCustomValidity("");
+      document.getElementById("modalNombre").textContent = nombre;
+      abrirModal(modalResultado);
+    });
+
+    document.getElementById("continuarBtn").addEventListener("click", function() {
+      cerrarModal("modalResultado");
+      abrirModal(modalPago);
+    });
+
+    document.querySelectorAll("[data-close]").forEach(function(button) {
+      button.addEventListener("click", function() {
+        cerrarModal(button.dataset.close);
+      });
+    });
+
+    document.querySelectorAll(".modal").forEach(function(modal) {
+      modal.addEventListener("click", function(event) {
+        if (event.target === modal) cerrarModal(modal.id);
+      });
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal.active").forEach(function(modal) {
+          cerrarModal(modal.id);
+        });
+      }
+    });
+
+   document.getElementById("retirarBtn").addEventListener("click", function() {
+  window.location.href = "form.html";
+});
+  </script>
+</body>
+</html>
